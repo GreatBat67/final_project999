@@ -1,0 +1,100 @@
+branch_data:
+  dcm_project:
+    approvers: []
+    dcm_dir: dcm_final_project999
+    dcm_target: FINAL_PROJECT999_DCM_METADATA
+    is_default: true
+    is_default_target: true
+    is_default_true: true
+    require_pr: false
+    required_approvals: 0
+    sf_databases:
+    - FINAL_PROJECT999_CICD_METADATA
+    sf_roles:
+    - DBA_ADMIN
+    - DBA_FR
+    sf_schemas:
+    - DCM_CONFIG
+    sf_user: github_final_project999_project_user
+  dev:
+    approvers: []
+    dcm_dir: dcm_final_project999
+    dcm_target: FINAL_PROJECT999_DCM_dev
+    require_pr: false
+    required_approvals: 0
+    sf_databases:
+    - FINAL_PROJECT999_DEVOPS_DB_dev
+    sf_roles:
+    - DBA_ADMIN
+    - DBA_FR
+    sf_schemas: &id001
+    - EMPLOYEE
+    - MANAGER
+    sf_user: github_final_project999_dev_user
+  prod:
+    approvers: []
+    dcm_dir: dcm_final_project999
+    dcm_target: FINAL_PROJECT999_DCM_prod
+    require_pr: true
+    required_approvals: 1
+    sf_databases:
+    - FINAL_PROJECT999_DEVOPS_DB_prod
+    sf_roles:
+    - DBA_ADMIN
+    - DBA_FR
+    sf_schemas: *id001
+    sf_user: github_final_project999_prod_user
+  staging:
+    approvers: []
+    dcm_dir: dcm_final_project999
+    dcm_target: FINAL_PROJECT999_DCM_staging
+    require_pr: true
+    required_approvals: 1
+    sf_databases:
+    - FINAL_PROJECT999_DEVOPS_DB_staging
+    sf_roles:
+    - DBA_ADMIN
+    - DBA_FR
+    sf_schemas: *id001
+    sf_user: github_final_project999_staging_user
+branch_sequence:
+- dev
+- staging
+- prod
+- dcm_project
+collaborators: []
+dcm_dir: dcm_final_project999
+dcm_project_name: dcm_final_project999
+escape_protection_branches: []
+github:
+  files_to_copy:
+  - requirements.txt
+  - snowflake.toml
+  folders_to_copy:
+  - Projects
+  - dcm_scripts_template
+  - helper_scripts
+  repo_visibility: public
+  source_branch: main
+  source_repository: https://github.com/kipibi/CI_CD_STANDARD_TIER_OFFERING_TEMPLATE
+owner: greatbat67
+project: final_project999
+project_description: Snowflake Gated GitOps Core Offering
+repo_name: final_project999
+roles:
+  DBA_ADMIN:
+    create: true
+    ownership: true
+    read: true
+  DBA_FR:
+    create: true
+    ownership: false
+    read: true
+setup_dbt: false
+setup_dcm: true
+setup_repo: true
+setup_snowflake: true
+snowflake_global:
+  account_identifier: KIPI-KIPI_PRIMARY
+  admin_role: PSEUDO_ACCOUNTADMIN
+  warehouse: RONAK_LADDHA_WH

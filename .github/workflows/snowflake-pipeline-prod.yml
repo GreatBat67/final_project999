@@ -1,0 +1,43 @@
+name: "Snowflake Component: Progression Target - prod"
+on:
+  workflow_call:
+    inputs:
+      action_type:
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  SNOWFLAKE_ACCOUNT: "KIPI-KIPI_PRIMARY"
+  SNOWFLAKE_USER: "github_final_project999_prod_user"
+  SNOWFLAKE_ROLE: "PSEUDO_ACCOUNTADMIN"
+  SNOWFLAKE_WAREHOUSE: "RONAK_LADDHA_WH"
+  SNOWFLAKE_CLI_FEATURES_ENABLE_SNOWFLAKE_PROJECTS: "true"
+  SNOWFLAKE_DATABASE: "FINAL_PROJECT999_DEVOPS_DB_prod"
+  SNOWFLAKE_SCHEMA: "EMPLOYEE"
+
+jobs:
+  prod-environment-execution:
+    runs-on: ubuntu-latest
+    environment: prod 
+    steps:
+      - uses: actions/checkout@v4
+
+      - if: inputs.action_type == 'plan'
+        name: "DCM Plan — Dry-run against PROD target only"
+        uses: ./.github/workflows/modules/action-dcm-engine
+        with:
+          dcm_dir: "dcm_final_project999"
+          dcm_target: "FINAL_PROJECT999_DCM_prod"
+          action_type: "plan"
+
+      - if: inputs.action_type == 'deploy'
+        name: "DCM Deploy — Apply changes to PROD target only"
+        uses: ./.github/workflows/modules/action-dcm-engine
+        with:
+          dcm_dir: "dcm_final_project999"
+          dcm_target: "FINAL_PROJECT999_DCM_prod"
+          action_type: "deploy"
